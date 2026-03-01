@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fullscreen Video</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+        }
+        #video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+        }
+        #btn {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            padding: 15px 30px;
+            background: red;
+            color: white;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+        }
+        #msg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            background: rgba(0,0,0,0.8);
+            padding: 20px;
+            border-radius: 10px;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body>
+    <div id="msg">Загрузка...</div>
+    <button id="btn">На весь экран</button>
+    
+    <video id="video" loop playsinline muted>
+        <!-- ПРОБУЕМ РАЗНЫЕ ВАРИАНТЫ ИМЕН -->
+        <source src="video.mp4" type="video/mp4">
+        <source src="video.mp4" type="video/mp4">
+        <source src="1.mp4" type="video/mp4">
+        <!-- Если ничего не поможет - видео из интернета -->
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+    </video>
+
+    <script>
+        const video = document.getElementById('video');
+        const btn = document.getElementById('btn');
+        const msg = document.getElementById('msg');
+
+        console.log('Скрипт запущен');
+        
+        // Функция fullscreen
+        function fullscreen() {
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen();
+            }
+        }
+
+        // Пробуем запустить видео
+        video.play().then(() => {
+            msg.style.display = 'none';
+            console.log('Видео работает!');
+        }).catch(e => {
+            msg.innerHTML = 'Кликни по экрану для запуска видео<br>' + e.message;
+            console.log('Ошибка:', e);
+        });
+
+        // Клик для запуска
+        document.body.onclick = () => {
+            video.muted = false;
+            video.volume = 1;
+            video.play();
+            fullscreen();
+            msg.style.display = 'none';
+        };
+
+        // Кнопка
+        btn.onclick = fullscreen;
+    </script>
+</body>
+</html>
